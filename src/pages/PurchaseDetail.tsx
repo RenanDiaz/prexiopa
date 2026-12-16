@@ -9,6 +9,7 @@ import {
   type PurchaseLine,
 } from '../api';
 import styles from '../App.module.css';
+import { countArticles } from '../articles';
 import {
   formatCents,
   formatDateTime,
@@ -20,7 +21,7 @@ import {
 } from '../format';
 import { Link, navigate } from '../router';
 
-// F2 — Detalle (CA2.2, CA2.3): líneas y desglose tal como viene en la factura.
+// F2 — Detalle (CA2.2, CA2.3, CA2.5): líneas y desglose tal como viene en la factura.
 export function PurchaseDetail({ id }: { id: string }) {
   const queryClient = useQueryClient();
   const purchase = useQuery({ queryKey: ['purchase', id], queryFn: () => getPurchase(id) });
@@ -99,6 +100,9 @@ export function PurchaseDetail({ id }: { id: string }) {
       </ul>
 
       <dl className={styles.totals}>
+        {/* CA2.5: para comparar con el ticket impreso mientras se corrigen cantidades. */}
+        <dt>Artículos</dt>
+        <dd>{formatQuantity(countArticles(p.lines))}</dd>
         {/* Una compra manual no pide ITBMS (spec §3): solo hay total. */}
         {p.source === 'cafe' && (
           <>
