@@ -85,6 +85,7 @@ Lo siguiente **no se construye**. Si un agente lo propone, la respuesta es no:
 - **CA2.2** El detalle muestra las líneas y el desglose de la factura: subtotal, ITBMS por tasa, descuentos y total, todo tal como viene en la factura.
 - **CA2.3** Se puede eliminar una compra (pidiendo confirmación).
 - **CA2.4** La lista pagina o hace scroll infinito sin degradarse con 500 compras o más.
+- **CA2.5** El detalle muestra el **número de artículos** de la compra, para compararlo con el ticket impreso mientras se corrigen cantidades (CA5.5, CA5.9). Cada línea en unidades suma su cantidad vigente (de la factura, inferida o corregida); una línea pesable, o con cantidad no entera, suma 1. No es el número de líneas. Se calcula en el cliente con las líneas del detalle: no cambia la API. Es una fricción de uso: entra por la regla de la Fase 5.
 
 ### F3 — Consulta de precio
 
@@ -386,7 +387,7 @@ Sirve para saber si el producto tiene sentido antes de construir nada.
 
 **Regla:** durante esta fase solo se corrigen bugs y fricciones que aparezcan al usar la app. No se agregan funciones, y todo lo de "Fuera de alcance" sigue fuera.
 
-**Fricciones permitidas:** CA4.5 (editar la fecha y hora de una compra manual), CA4.6 (agregar el código a una línea manual de un producto existente), CA4.7 (corregir el total pagado de una línea manual), CA5.8 (ver y editar el código interno de ítems manuales), CA3.6 (encontrar un pesable escaneando su etiqueta de balanza) y CA5.9 (teclear la cantidad en unidades) nacen de casos reales de uso y entran por esta regla, sin excepción.
+**Fricciones permitidas:** CA4.5 (editar la fecha y hora de una compra manual), CA4.6 (agregar el código a una línea manual de un producto existente), CA4.7 (corregir el total pagado de una línea manual), CA5.8 (ver y editar el código interno de ítems manuales), CA3.6 (encontrar un pesable escaneando su etiqueta de balanza) CA5.9 (teclear la cantidad en unidades) y CA2.5 (número de artículos en el detalle) nacen de casos reales de uso y entran por esta regla, sin excepción.
 
 **Excepción aprobada (2026-10-25): F8, exportar a CSV.** Es de solo lectura, no cambia el esquema ni el flujo de importación, y por eso no puede alterar las métricas del día 60. Cualquier otra función sigue sujeta a la regla.
 
