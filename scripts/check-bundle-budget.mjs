@@ -14,7 +14,7 @@ const scripts = [
 ].map((m) => m[1]);
 
 if (scripts.length === 0) {
-  console.error('No se encontraron scripts en index.html. ¿Corriste `npm run build`?');
+  console.error('No se encontraron scripts en index.html. ¿Corriste `pnpm build`?');
   process.exit(1);
 }
 
