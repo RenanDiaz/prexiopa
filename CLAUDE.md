@@ -12,7 +12,7 @@ Cloudflare Worker único (Hono en `/api`, SPA en static assets) · D1 + Drizzle 
 React + TS + Vite (`@cloudflare/vite-plugin`) · TanStack Query · CSS Modules ·
 Vitest + `@cloudflare/vitest-plugin` (tests corren dentro de workerd con D1 real).
 
-Requiere **npm 11** (Node 24). npm 10 falla resolviendo peer deps (`edgesOut`).
+Requiere Node 24 y **pnpm** (versión fijada en `packageManager`; `corepack enable` la activa).
 
 ## Estructura
 - `worker/index.ts` — app Hono (`createApp`), rutas `/api/*`
@@ -22,12 +22,12 @@ Requiere **npm 11** (Node 24). npm 10 falla resolviendo peer deps (`edgesOut`).
 - `src/` — SPA · `test/` — tests de Worker · `scripts/` — utilidades de CI
 
 ## Comandos
-- `npm run dev` — Vite + Worker + D1 local (copia `.dev.vars.example` a `.dev.vars`)
-- `npm run check` — lint + typecheck + test (correr antes de cada commit)
-- `npm run build && npm run budget` — build y presupuesto de bundle (≤150 KB gzip inicial)
-- `npm run db:generate` — genera migración desde `worker/db/schema.ts` (commitearla)
-- `npm run db:migrate:local` — aplica migraciones a D1 local
-- `npm run cf-typegen` — regenera `worker-configuration.d.ts` tras cambiar `wrangler.jsonc`
+- `pnpm dev` — Vite + Worker + D1 local (copia `.dev.vars.example` a `.dev.vars`)
+- `pnpm check` — lint + typecheck + test (correr antes de cada commit)
+- `pnpm build && pnpm budget` — build y presupuesto de bundle (≤150 KB gzip inicial)
+- `pnpm db:generate` — genera migración desde `worker/db/schema.ts` (commitearla)
+- `pnpm db:migrate:local` — aplica migraciones a D1 local
+- `pnpm cf-typegen` — regenera `worker-configuration.d.ts` tras cambiar `wrangler.jsonc`
 
 ## Reglas
 - Dinero SIEMPRE en enteros de centavos (`*_cents`). Parsear montos de la DGI como
