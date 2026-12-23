@@ -450,7 +450,7 @@ SQLite no tiene `MEDIAN`, por eso la consulta usa `OFFSET`. Se corre con `wrangl
 | D1 | Auth: Cloudflare Access o Better Auth | ✅ **Better Auth** con Google: el login redirige directo al dominio de la app (§6.2) |
 | D2 | ¿Usuarios en v1: solo yo, o yo + familia? | Lista cerrada en `ALLOWED_EMAILS` (§6.2). El modelo ya es multiusuario |
 | D3 | ¿Migrar las compras manuales de v0? | ✅ **No.** Solo se reimportan CUFEs (la v0 no tenía ninguno, §7 Fase 4) |
-| D4 | Dominio propio o `workers.dev` | ✅ **Dominio propio** `prexiopa.com` (lo pide el login con Better Auth); `workers.dev` desactivado |
+| D4 | Dominio propio o `workers.dev` | 🟡 **Temporal:** `prexiopa.renandiazreyes.workers.dev`, porque `prexiopa.com` venció el 17 de diciembre de 2026. Al recuperarlo se vuelve al **dominio propio** `prexiopa.com`, con `workers.dev` desactivado |
 | D5 | Estilos: CSS Modules o mantener styled-components | ✅ **CSS Modules** (decidido en la Fase 1) |
 | D6 | ¿Los productos (`products`) se comparten entre usuarios? | **No** en v1. Compartirlos vuelve a traer la moderación |
 
